@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\farah\\OneDrive\\Desktop\\TSP---City-Traffic-Routing-System\\TSP City Traffic Routing System\\TSP City Traffic Routing System\\TSP City Traffic Routing System.csproj": {}
+    "C:\\Users\\farah\\OneDrive\\Desktop\\TSP-City-Traffic-Routing-System\\TSP City Traffic Routing System\\TSP City Traffic Routing System\\TSP City Traffic Routing System.csproj": {}
   },
   "projects": {
-    "C:\\Users\\farah\\OneDrive\\Desktop\\TSP---City-Traffic-Routing-System\\TSP City Traffic Routing System\\TSP City Traffic Routing System\\TSP City Traffic Routing System.csproj": {
+    "C:\\Users\\farah\\OneDrive\\Desktop\\TSP-City-Traffic-Routing-System\\TSP City Traffic Routing System\\TSP City Traffic Routing System\\TSP City Traffic Routing System.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\farah\\OneDrive\\Desktop\\TSP---City-Traffic-Routing-System\\TSP City Traffic Routing System\\TSP City Traffic Routing System\\TSP City Traffic Routing System.csproj",
+        "projectUniqueName": "C:\\Users\\farah\\OneDrive\\Desktop\\TSP-City-Traffic-Routing-System\\TSP City Traffic Routing System\\TSP City Traffic Routing System\\TSP City Traffic Routing System.csproj",
         "projectName": "TSP City Traffic Routing System",
-        "projectPath": "C:\\Users\\farah\\OneDrive\\Desktop\\TSP---City-Traffic-Routing-System\\TSP City Traffic Routing System\\TSP City Traffic Routing System\\TSP City Traffic Routing System.csproj",
+        "projectPath": "C:\\Users\\farah\\OneDrive\\Desktop\\TSP-City-Traffic-Routing-System\\TSP City Traffic Routing System\\TSP City Traffic Routing System\\TSP City Traffic Routing System.csproj",
         "packagesPath": "C:\\Users\\farah\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\farah\\OneDrive\\Desktop\\TSP---City-Traffic-Routing-System\\TSP City Traffic Routing System\\TSP City Traffic Routing System\\obj\\",
+        "outputPath": "C:\\Users\\farah\\OneDrive\\Desktop\\TSP-City-Traffic-Routing-System\\TSP City Traffic Routing System\\TSP City Traffic Routing System\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\farah\\AppData\\Roaming\\NuGet\\NuGet.Config",
