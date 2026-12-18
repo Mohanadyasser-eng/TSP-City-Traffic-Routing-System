@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TSP City Traffic Routing System")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f19b4ab2485561c6f1d218ab920705b55759f154")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5510876b77584abb970e0499cb08dd81a0f0ef35")]
 [assembly: System.Reflection.AssemblyProductAttribute("TSP City Traffic Routing System")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TSP City Traffic Routing System")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -6,5 +6,10 @@ namespace TSP_City_Traffic_Routing_System
         {
             InitializeComponent();
         }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

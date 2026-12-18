@@ -1,0 +1,292 @@
+{
+  "metadata": {
+    "title": "Egypt Governorates Border-Adjacency TSP Graph",
+    "vertex_count": 27,
+    "edge_rule": "An edge exists only between governorates that share a land border.",
+    "weight_rule": "Driving-road distance between the selected governorate downtowns, in km.",
+    "distance_status": "populated from egypt_governorate_distances.json (directed driving distances; Faiyum mapped to Fayoum)",
+    "coordinates": "Omitted as requested."
+  },
+  "vertices": [
+    {
+      "id": 1,
+      "name": "Cairo",
+      "edges": [
+        { "to": 2, "distance_km": 32.62 },
+        { "to": 4, "distance_km": 50.72 },
+        { "to": 12, "distance_km": 10.67 },
+        { "to": 13, "distance_km": 73.64 }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Giza",
+      "edges": [
+        { "to": 1, "distance_km": 36.45 },
+        { "to": 4, "distance_km": 79.61 },
+        { "to": 5, "distance_km": 98.44 },
+        { "to": 19, "distance_km": 594.19 },
+        { "to": 25, "distance_km": 269.57 },
+        { "to": 26, "distance_km": 140.23 },
+        { "to": 27, "distance_km": 119.74 }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Alexandria",
+      "edges": [
+        { "to": 17, "distance_km": 65.33 },
+        { "to": 18, "distance_km": 287.62 }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Qalyubia",
+      "edges": [
+        { "to": 1, "distance_km": 50.33 },
+        { "to": 2, "distance_km": 73.35 },
+        { "to": 5, "distance_km": 26.02 },
+        { "to": 13, "distance_km": 37.01 }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Monufia",
+      "edges": [
+        { "to": 2, "distance_km": 84.86 },
+        { "to": 4, "distance_km": 24.99 },
+        { "to": 6, "distance_km": 27.1 },
+        { "to": 17, "distance_km": 85.75 },
+        { "to": 27, "distance_km": 182.18 }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Gharbia",
+      "edges": [
+        { "to": 5, "distance_km": 28.13 },
+        { "to": 7, "distance_km": 85.45 },
+        { "to": 8, "distance_km": 54.5 },
+        { "to": 17, "distance_km": 63.61 }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Kafr El Sheikh",
+      "edges": [
+        { "to": 6, "distance_km": 85.63 },
+        { "to": 8, "distance_km": 98.89 },
+        { "to": 17, "distance_km": 69.62 }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Dakahlia",
+      "edges": [
+        { "to": 6, "distance_km": 53.99 },
+        { "to": 7, "distance_km": 97.61 },
+        { "to": 9, "distance_km": 69.56 },
+        { "to": 13, "distance_km": 61.64 }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Damietta",
+      "edges": [
+        { "to": 8, "distance_km": 68.82 },
+        { "to": 10, "distance_km": 54.33 }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Port Said",
+      "edges": [
+        { "to": 9, "distance_km": 51.16 },
+        { "to": 11, "distance_km": 84.13 },
+        { "to": 14, "distance_km": 207.29 }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Ismailia",
+      "edges": [
+        { "to": 10, "distance_km": 82.35 },
+        { "to": 12, "distance_km": 114.95 },
+        { "to": 13, "distance_km": 81.51 },
+        { "to": 14, "distance_km": 193.94 },
+        { "to": 15, "distance_km": 337.68 }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Suez",
+      "edges": [
+        { "to": 1, "distance_km": 11.0 },
+        { "to": 11, "distance_km": 117.32 },
+        { "to": 15, "distance_km": 383.46 },
+        { "to": 16, "distance_km": 458.99 }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Sharqia",
+      "edges": [
+        { "to": 1, "distance_km": 72.86 },
+        { "to": 4, "distance_km": 36.2 },
+        { "to": 8, "distance_km": 61.74 },
+        { "to": 11, "distance_km": 83.75 }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "North Sinai",
+      "edges": [
+        { "to": 10, "distance_km": 211.53 },
+        { "to": 11, "distance_km": 202.18 },
+        { "to": 15, "distance_km": 511.48 }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "South Sinai",
+      "edges": [
+        { "to": 11, "distance_km": 341.42 },
+        { "to": 12, "distance_km": 385.41 },
+        { "to": 14, "distance_km": 512.06 },
+        { "to": 16, "distance_km": 646.72 }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Red Sea",
+      "edges": [
+        { "to": 12, "distance_km": 463.5 },
+        { "to": 15, "distance_km": 642.88 },
+        { "to": 19, "distance_km": 652.79 },
+        { "to": 20, "distance_km": 505.19 },
+        { "to": 21, "distance_km": 295.45 },
+        { "to": 22, "distance_km": 220.39 }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Beheira",
+      "edges": [
+        { "to": 3, "distance_km": 63.45 },
+        { "to": 5, "distance_km": 89.6 },
+        { "to": 6, "distance_km": 64.39 },
+        { "to": 7, "distance_km": 68.37 },
+        { "to": 18, "distance_km": 350.15 },
+        { "to": 27, "distance_km": 273.59 }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Matrouh",
+      "edges": [
+        { "to": 3, "distance_km": 286.29 },
+        { "to": 17, "distance_km": 349.15 },
+        { "to": 19, "distance_km": 1012.33 }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "New Valley",
+      "edges": [
+        { "to": 2, "distance_km": 593.55 },
+        { "to": 18, "distance_km": 1016.98 },
+        { "to": 20, "distance_km": 482.93 },
+        { "to": 21, "distance_km": 339.91 },
+        { "to": 22, "distance_km": 430.66 },
+        { "to": 23, "distance_km": 384.54 },
+        { "to": 24, "distance_km": 213.07 },
+        { "to": 25, "distance_km": 363.7 }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Aswan",
+      "edges": [
+        { "to": 16, "distance_km": 496.57 },
+        { "to": 19, "distance_km": 481.75 },
+        { "to": 21, "distance_km": 214.55 },
+        { "to": 22, "distance_km": 305.3 }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Luxor",
+      "edges": [
+        { "to": 16, "distance_km": 286.95 },
+        { "to": 19, "distance_km": 339.49 },
+        { "to": 20, "distance_km": 214.4 },
+        { "to": 22, "distance_km": 95.67 },
+        { "to": 23, "distance_km": 233.76 }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Qena",
+      "edges": [
+        { "to": 16, "distance_km": 211.56 },
+        { "to": 19, "distance_km": 432.59 },
+        { "to": 20, "distance_km": 307.5 },
+        { "to": 21, "distance_km": 97.76 },
+        { "to": 23, "distance_km": 197.79 },
+        { "to": 24, "distance_km": 289.44 }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Sohag",
+      "edges": [
+        { "to": 19, "distance_km": 376.98 },
+        { "to": 21, "distance_km": 220.27 },
+        { "to": 22, "distance_km": 159.9 },
+        { "to": 24, "distance_km": 170.01 }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Assiut",
+      "edges": [
+        { "to": 19, "distance_km": 213.52 },
+        { "to": 22, "distance_km": 286.25 },
+        { "to": 23, "distance_km": 175.02 },
+        { "to": 25, "distance_km": 164.77 }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Minya",
+      "edges": [
+        { "to": 2, "distance_km": 267.15 },
+        { "to": 19, "distance_km": 363.88 },
+        { "to": 24, "distance_km": 166.22 },
+        { "to": 26, "distance_km": 131.07 },
+        { "to": 27, "distance_km": 156.75 }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Beni Suef",
+      "edges": [
+        { "to": 2, "distance_km": 138.05 },
+        { "to": 25, "distance_km": 127.79 },
+        { "to": 27, "distance_km": 43.8 }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Faiyum",
+      "edges": [
+        { "to": 2, "distance_km": 113.02 },
+        { "to": 5, "distance_km": 178.72 },
+        { "to": 17, "distance_km": 270.02 },
+        { "to": 25, "distance_km": 151.37 },
+        { "to": 26, "distance_km": 45.42 }
+      ]
+    }
+  ]
+}
+```[cite: 1, 2]
