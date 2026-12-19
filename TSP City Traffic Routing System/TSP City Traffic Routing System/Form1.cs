@@ -1,4 +1,6 @@
-using System.Text.Json;                 
+
+using System.Drawing.Drawing2D;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace TSP_City_Traffic_Routing_System
@@ -20,7 +22,7 @@ namespace TSP_City_Traffic_Routing_System
             public int id;
 
             [JsonPropertyName("name")]
-            public string name;
+            public string name = "";
 
             [JsonPropertyName("edges")]
             public List<edges> edges = new List<edges>();
@@ -35,50 +37,789 @@ namespace TSP_City_Traffic_Routing_System
             public List<vertices> vertices = new List<vertices>();
         }
 
-
         public List<vertices> cities = new List<vertices>();
 
+        private string JsonFileName = "egypt_governorates_distances.json";
+        private string MapImageFileName = "Egypt.png";
+
+        private Dictionary<string, PointF> CityPositions = new Dictionary<string, PointF>()
+        {
+            ["Alexandria"] = new PointF(0.411f, 0.065f),
+            ["Beheira"] = new PointF(0.443f, 0.119f),
+            ["Kafr El Sheikh"] = new PointF(0.509f, 0.049f),
+            ["Gharbia"] = new PointF(0.513f, 0.088f),
+            ["Monufia"] = new PointF(0.507f, 0.132f),
+            ["Dakahlia"] = new PointF(0.562f, 0.084f),
+            ["Damietta"] = new PointF(0.583f, 0.039f),
+            ["Port Said"] = new PointF(0.639f, 0.062f),
+            ["Sharqia"] = new PointF(0.568f, 0.139f),
+            ["Qalyubia"] = new PointF(0.533f, 0.152f),
+            ["Ismailia"] = new PointF(0.622f, 0.126f),
+            ["Cairo"] = new PointF(0.560f, 0.183f),
+            ["Giza"] = new PointF(0.509f, 0.194f),
+            ["Suez"] = new PointF(0.622f, 0.183f),
+            ["Faiyum"] = new PointF(0.471f, 0.258f),
+            ["Fayoum"] = new PointF(0.471f, 0.258f),
+            ["Beni Suef"] = new PointF(0.460f, 0.303f),
+            ["Minya"] = new PointF(0.477f, 0.374f),
+            ["Assiut"] = new PointF(0.513f, 0.465f),
+            ["Sohag"] = new PointF(0.554f, 0.526f),
+            ["Qena"] = new PointF(0.607f, 0.577f),
+            ["Luxor"] = new PointF(0.656f, 0.617f),
+            ["Aswan"] = new PointF(0.670f, 0.781f),
+            ["Red Sea"] = new PointF(0.721f, 0.497f),
+            ["New Valley"] = new PointF(0.341f, 0.645f),
+            ["Matrouh"] = new PointF(0.170f, 0.219f),
+            ["North Sinai"] = new PointF(0.755f, 0.148f),
+            ["South Sinai"] = new PointF(0.755f, 0.335f)
+        };
+
+        private Dictionary<string, Point> LabelOffsets = new Dictionary<string, Point>()
+        {
+            ["Alexandria"] = new Point(-14, -26),
+            ["Beheira"] = new Point(-12, 4),
+            ["Kafr El Sheikh"] = new Point(-12, -26),
+            ["Gharbia"] = new Point(-12, -2),
+            ["Monufia"] = new Point(-12, 4),
+            ["Qalyubia"] = new Point(-12, 16),
+            ["Giza"] = new Point(-12, 8),
+            ["Dakahlia"] = new Point(12, -6),
+            ["Damietta"] = new Point(10, -18),
+            ["Port Said"] = new Point(14, -2),
+            ["Sharqia"] = new Point(4, -17),
+            ["Ismailia"] = new Point(12, 2),
+            ["Cairo"] = new Point(0, 17),
+            ["Suez"] = new Point(12, 8)
+        };
+
+        private Image? mapImage;
+        private Dictionary<int, PointF> cityPoints = new Dictionary<int, PointF>();
+        private vertices? startCity;
+        private List<vertices> destinations = new List<vertices>();
+        private vertices? hoveredCity;
+        private List<int> route = new List<int>();
+        private PointF? calibrationPoint;
+        private bool syncing = false;
+
+        private Color normalColor = Color.FromArgb(47, 140, 255);
+        private Color startColor = Color.FromArgb(34, 197, 94);
+        private Color destinationColor = Color.FromArgb(239, 68, 68);
+        private Color hoverColor = Color.FromArgb(255, 193, 7);
+        private Color routeColor = Color.FromArgb(255, 176, 32);
+
+        private Font labelFont = new Font("Segoe UI", 8.5f, FontStyle.Bold);
 
         public Form1()
         {
             InitializeComponent();
         }
 
-        private void Form1_Load(object sender, EventArgs e)
+        private void Form1_Load(object? sender, EventArgs e)
         {
-            string filePath = Path.Combine(
-               AppContext.BaseDirectory,
-               "egypt_governorates_distances.json"
-           );
+            bool loaded = LoadGraph();
 
-            string json = File.ReadAllText(filePath);
+            LoadMap();
+            BuildCityPositions();
+            PopulateComboBoxes();
 
-            var options = new JsonSerializerOptions
+            mapCanvas.Paint += mapCanvas_Paint;
+            mapCanvas.MouseMove += mapCanvas_MouseMove;
+            mapCanvas.MouseLeave += mapCanvas_MouseLeave;
+            mapCanvas.MouseClick += mapCanvas_MouseClick;
+
+            FormClosed += (s, args) =>
             {
-                IncludeFields = true,
-                PropertyNameCaseInsensitive = true
+                mapImage?.Dispose();
+                labelFont.Dispose();
             };
 
-            GraphData data = JsonSerializer.Deserialize<GraphData>(json, options);
+            UpdateUI();
 
-            cities = data.vertices;
-
-            var sb = new System.Text.StringBuilder();
-
-            foreach (var city in cities)
+            if (!loaded)
             {
-                sb.AppendLine(city.name);
+                cmbFrom.Enabled = false;
+                clbDestinations.Enabled = false;
+                btnSelectAll.Enabled = false;
+            }
+        }
 
-                foreach (var edge in city.edges)
+        private bool LoadGraph()
+        {
+            string path = Path.Combine(AppContext.BaseDirectory, JsonFileName);
+
+            try
+            {
+                string json = File.ReadAllText(path);
+
+                JsonSerializerOptions options = new JsonSerializerOptions
                 {
-                    string toName = cities.First(c => c.id == edge.to).name;
-                    sb.AppendLine($"    -> {toName}: {edge.weight} km");
-                }
+                    IncludeFields = true,
+                    PropertyNameCaseInsensitive = true
+                };
 
-                sb.AppendLine();
+                GraphData? data = JsonSerializer.Deserialize<GraphData>(json, options);
+
+                if (data == null || data.vertices.Count == 0)
+                    throw new Exception("No governorates found in the JSON file.");
+
+                cities = data.vertices;
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                cities.Clear();
+
+                SetStatus("Could not load data: " + ex.Message, true);
+
+                MessageBox.Show(
+                    "Could not load the JSON file.\n\n" + ex.Message,
+                    "Data Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+
+                return false;
+            }
+        }
+
+        private void LoadMap()
+        {
+            string path = Path.Combine(AppContext.BaseDirectory, MapImageFileName);
+
+            try
+            {
+                using (FileStream stream = new FileStream(path, FileMode.Open))
+                using (Image image = Image.FromStream(stream))
+                {
+                    mapImage = new Bitmap(image);
+                }
+            }
+            catch (Exception ex)
+            {
+                mapImage = null;
+
+                SetStatus("Could not load map: " + ex.Message, true);
+
+                MessageBox.Show(
+                    "Could not load Egypt.png.\n\n" + ex.Message,
+                    "Image Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+            }
+        }
+
+        private void BuildCityPositions()
+        {
+            cityPoints.Clear();
+
+            foreach (vertices city in cities)
+            {
+                if (CityPositions.ContainsKey(city.name))
+                {
+                    cityPoints[city.id] = CityPositions[city.name];
+                }
+                else
+                {
+                    SetStatus("Position not found for: " + city.name, true);
+                }
+            }
+        }
+
+        private void PopulateComboBoxes()
+        {
+            syncing = true;
+
+            cmbFrom.Items.Clear();
+            clbDestinations.Items.Clear();
+
+            foreach (vertices city in cities)
+            {
+                cmbFrom.Items.Add(city.name);
+                clbDestinations.Items.Add(city.name, false);
             }
 
-            MessageBox.Show(sb.ToString(), "Cities and Edges");
+            cmbFrom.SelectedIndex = -1;
+
+            syncing = false;
+        }
+
+        private void SelectCity(vertices city)
+        {
+            if (startCity == null)
+            {
+                startCity = city;
+                destinations.Remove(city);
+                route.Clear();
+
+                SetStatus("Start city: " + city.name);
+            }
+            else if (city == startCity)
+            {
+                SetStatus("This city is already the start city.", true);
+                return;
+            }
+            else
+            {
+                if (destinations.Contains(city))
+                    destinations.Remove(city);
+                else
+                    destinations.Add(city);
+
+                route.Clear();
+
+                SetStatus(destinations.Count + " destination(s) selected.");
+            }
+
+            UpdateUI();
+        }
+
+        private void SetStartCity(vertices city)
+        {
+            startCity = city;
+
+            destinations.Remove(city);
+            route.Clear();
+
+            SetStatus("Start city: " + city.name);
+
+            UpdateUI();
+        }
+
+        private void cmbFrom_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            if (syncing)
+                return;
+
+            if (cmbFrom.SelectedIndex >= 0)
+                startCity = cities[cmbFrom.SelectedIndex];
+            else
+                startCity = null;
+
+            if (startCity != null)
+                destinations.Remove(startCity);
+
+            route.Clear();
+
+            SetStatus(startCity == null
+                ? "Ready."
+                : "Start city: " + startCity.name);
+
+            UpdateUI();
+        }
+
+        private void clbDestinations_ItemCheck(object? sender, ItemCheckEventArgs e)
+        {
+            if (syncing)
+                return;
+
+            vertices city = cities[e.Index];
+
+            if (e.NewValue == CheckState.Checked)
+            {
+                if (city == startCity)
+                {
+                    e.NewValue = CheckState.Unchecked;
+                    SetStatus("Start city cannot be a destination.", true);
+                    return;
+                }
+
+                if (!destinations.Contains(city))
+                    destinations.Add(city);
+            }
+            else
+            {
+                destinations.Remove(city);
+            }
+
+            route.Clear();
+
+            SetStatus(destinations.Count + " destination(s) selected.");
+
+            UpdateSummary();
+        }
+
+        private void btnSelectAll_Click(object? sender, EventArgs e)
+        {
+            if (startCity == null)
+            {
+                SetStatus("Select the start city first.", true);
+                return;
+            }
+
+            destinations.Clear();
+
+            foreach (vertices city in cities)
+            {
+                if (city != startCity)
+                    destinations.Add(city);
+            }
+
+            route.Clear();
+
+            SetStatus("All other governorates selected.");
+
+            UpdateUI();
+        }
+
+        private void btnClear_Click(object? sender, EventArgs e)
+        {
+            startCity = null;
+
+            destinations.Clear();
+            route.Clear();
+
+            SetStatus("Selection cleared.");
+
+            UpdateUI();
+        }
+
+        private void btnFindRoute_Click(object? sender, EventArgs e)
+        {
+            if (startCity == null || destinations.Count == 0)
+                return;
+
+            FindRoute(startCity, destinations);
+        }
+
+        private void FindRoute(vertices start, List<vertices> destinations)
+        {
+            SetStatus("Algorithm not implemented yet.");
+        }
+
+        public void DrawRoute(List<int> cityIds)
+        {
+            route = new List<int>(cityIds);
+
+            mapCanvas.Invalidate();
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == (Keys.Control | Keys.Shift | Keys.R))
+            {
+                DrawRoute(new List<int> { 3, 17, 5, 1, 2, 26, 25, 24 });
+
+                SetStatus("Debug route displayed.");
+
+                return true;
+            }
+
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+
+        private void UpdateUI()
+        {
+            syncing = true;
+
+            if (startCity == null)
+                cmbFrom.SelectedIndex = -1;
+            else
+                cmbFrom.SelectedIndex = cities.IndexOf(startCity);
+
+            for (int i = 0; i < clbDestinations.Items.Count; i++)
+            {
+                clbDestinations.SetItemChecked(
+                    i,
+                    destinations.Contains(cities[i])
+                );
+            }
+
+            syncing = false;
+
+            UpdateSummary();
+        }
+
+        private void UpdateSummary()
+        {
+            lblFromSelected.Text = "From: " +
+                (startCity == null ? "—" : startCity.name);
+
+            lblToSelected.Text = destinations.Count == 0
+                ? "Destinations: —"
+                : "Destinations: " + destinations.Count + " selected";
+
+            btnFindRoute.Enabled = startCity != null && destinations.Count > 0;
+
+            btnFindRoute.BackColor = btnFindRoute.Enabled
+                ? Color.FromArgb(37, 99, 235)
+                : Color.FromArgb(170, 180, 200);
+
+            mapCanvas.Invalidate();
+        }
+
+        private void SetStatus(string message, bool warning = false)
+        {
+            lblStatus.Text = message;
+
+            lblStatus.ForeColor = warning
+                ? Color.FromArgb(146, 64, 14)
+                : Color.FromArgb(24, 40, 68);
+
+            lblStatus.BackColor = warning
+                ? Color.FromArgb(254, 243, 199)
+                : Color.FromArgb(237, 241, 247);
+        }
+
+        private void chkCalibration_CheckedChanged(object? sender, EventArgs e)
+        {
+            calibrationPoint = null;
+
+            if (chkCalibration.Checked)
+                SetStatus("Calibration ON: click anywhere inside the map.");
+            else
+                SetStatus("Calibration OFF.");
+
+            mapCanvas.Cursor = Cursors.Default;
+
+            mapCanvas.Invalidate();
+        }
+
+        private void HandleCalibration(Point mouse)
+        {
+            RectangleF rect = GetImageRect();
+
+            if (!rect.Contains(mouse))
+            {
+                SetStatus("Click inside the map.", true);
+                return;
+            }
+
+            float x = (mouse.X - rect.X) / rect.Width;
+            float y = (mouse.Y - rect.Y) / rect.Height;
+
+            calibrationPoint = new PointF(x, y);
+
+            string result = string.Format(
+                System.Globalization.CultureInfo.InvariantCulture,
+                "({0:0.000}f, {1:0.000}f)",
+                x, y
+            );
+
+            try
+            {
+                Clipboard.SetText(result);
+                SetStatus("Position: " + result + "\nCopied to clipboard.");
+            }
+            catch
+            {
+                SetStatus("Position: " + result);
+            }
+
+            mapCanvas.Invalidate();
+        }
+
+        private RectangleF GetImageRect()
+        {
+            float padding = 12;
+
+            float availableWidth = mapCanvas.ClientSize.Width - padding * 2;
+            float availableHeight = mapCanvas.ClientSize.Height - padding * 2;
+
+            if (availableWidth <= 0 || availableHeight <= 0)
+                return RectangleF.Empty;
+
+            float imageWidth = mapImage == null ? 881 : mapImage.Width;
+            float imageHeight = mapImage == null ? 775 : mapImage.Height;
+
+            float scale = Math.Min(
+                availableWidth / imageWidth,
+                availableHeight / imageHeight
+            );
+
+            float width = imageWidth * scale;
+            float height = imageHeight * scale;
+
+            float x = padding + (availableWidth - width) / 2;
+            float y = padding + (availableHeight - height) / 2;
+
+            return new RectangleF(x, y, width, height);
+        }
+
+        private PointF GetCityPoint(vertices city, RectangleF rect)
+        {
+            PointF position = cityPoints[city.id];
+
+            return new PointF(
+                rect.X + position.X * rect.Width,
+                rect.Y + position.Y * rect.Height
+            );
+        }
+
+        private vertices? GetClickedCity(Point mouse)
+        {
+            RectangleF rect = GetImageRect();
+
+            foreach (vertices city in cities)
+            {
+                if (!cityPoints.ContainsKey(city.id))
+                    continue;
+
+                PointF point = GetCityPoint(city, rect);
+
+                float dx = point.X - mouse.X;
+                float dy = point.Y - mouse.Y;
+
+                float distance = (float)Math.Sqrt(dx * dx + dy * dy);
+
+                if (distance <= 11)
+                    return city;
+            }
+
+            return null;
+        }
+
+        private void mapCanvas_MouseMove(object? sender, MouseEventArgs e)
+        {
+            if (chkCalibration.Checked)
+            {
+                mapCanvas.Cursor = Cursors.Cross;
+                return;
+            }
+
+            vertices? city = GetClickedCity(e.Location);
+
+            if (city != hoveredCity)
+            {
+                hoveredCity = city;
+
+                mapCanvas.Cursor = city == null
+                    ? Cursors.Default
+                    : Cursors.Hand;
+
+                mapCanvas.Invalidate();
+            }
+        }
+
+        private void mapCanvas_MouseLeave(object? sender, EventArgs e)
+        {
+            hoveredCity = null;
+
+            mapCanvas.Invalidate();
+        }
+
+        private void mapCanvas_MouseClick(object? sender, MouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Left &&
+                e.Button != MouseButtons.Right)
+                return;
+
+            if (chkCalibration.Checked)
+            {
+                HandleCalibration(e.Location);
+                return;
+            }
+
+            vertices? city = GetClickedCity(e.Location);
+
+            if (city == null)
+                return;
+
+            if (e.Button == MouseButtons.Right)
+                SetStartCity(city);
+            else
+                SelectCity(city);
+        }
+
+        private void mapCanvas_Paint(object? sender, PaintEventArgs e)
+        {
+            Graphics g = e.Graphics;
+
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+
+            RectangleF rect = GetImageRect();
+
+            if (rect.IsEmpty)
+                return;
+
+            DrawMap(g, rect);
+            DrawRoute(g, rect);
+            DrawCities(g, rect);
+            DrawCityNames(g, rect);
+            DrawCalibration(g, rect);
+        }
+
+        private void DrawMap(Graphics g, RectangleF rect)
+        {
+            if (mapImage != null)
+            {
+                g.DrawImage(mapImage, rect);
+            }
+            else
+            {
+                g.Clear(Color.LightGray);
+
+                g.DrawString(
+                    "Egypt.png not found",
+                    Font,
+                    Brushes.Black,
+                    rect.Location
+                );
+            }
+        }
+
+        private void DrawRoute(Graphics g, RectangleF rect)
+        {
+            if (route.Count < 2)
+                return;
+
+            List<PointF> points = new List<PointF>();
+
+            foreach (int id in route)
+            {
+                vertices? city = cities.Find(c => c.id == id);
+
+                if (city != null && cityPoints.ContainsKey(id))
+                    points.Add(GetCityPoint(city, rect));
+            }
+
+            if (points.Count < 2)
+                return;
+
+            using Pen pen = new Pen(routeColor, 5);
+
+            pen.StartCap = LineCap.Round;
+            pen.EndCap = LineCap.Round;
+
+            g.DrawLines(pen, points.ToArray());
+        }
+
+        private void DrawCities(Graphics g, RectangleF rect)
+        {
+            foreach (vertices city in cities)
+            {
+                if (city != startCity &&
+                    !destinations.Contains(city) &&
+                    city != hoveredCity)
+                {
+                    DrawDot(g, rect, city, normalColor, 6);
+                }
+            }
+
+            if (hoveredCity != null &&
+                hoveredCity != startCity &&
+                !destinations.Contains(hoveredCity))
+            {
+                DrawDot(g, rect, hoveredCity, hoverColor, 8.5f);
+            }
+
+            if (startCity != null)
+                DrawDot(g, rect, startCity, startColor, 9.5f);
+
+            foreach (vertices city in destinations)
+            {
+                DrawDot(g, rect, city, destinationColor, 8.5f);
+            }
+        }
+
+        private void DrawDot(
+            Graphics g,
+            RectangleF rect,
+            vertices city,
+            Color color,
+            float radius)
+        {
+            if (!cityPoints.ContainsKey(city.id))
+                return;
+
+            PointF point = GetCityPoint(city, rect);
+
+            using SolidBrush brush = new SolidBrush(color);
+            using Pen pen = new Pen(Color.White, 2);
+
+            g.FillEllipse(
+                brush,
+                point.X - radius,
+                point.Y - radius,
+                radius * 2,
+                radius * 2
+            );
+
+            g.DrawEllipse(
+                pen,
+                point.X - radius,
+                point.Y - radius,
+                radius * 2,
+                radius * 2
+            );
+        }
+
+        private void DrawCityNames(Graphics g, RectangleF rect)
+        {
+            foreach (vertices city in cities)
+            {
+                if (!cityPoints.ContainsKey(city.id))
+                    continue;
+
+                PointF point = GetCityPoint(city, rect);
+
+                int dx = 11;
+                int dy = 0;
+                int alignment = 1;
+
+                if (LabelOffsets.ContainsKey(city.name))
+                {
+                    Point offset = LabelOffsets[city.name];
+
+                    dx = offset.X;
+                    dy = offset.Y;
+
+                    if (dx < 0)
+                        alignment = -1;
+                    else if (dx == 0)
+                        alignment = 0;
+                }
+
+                float x = point.X + dx;
+                float y = point.Y + dy;
+
+                using StringFormat format = new StringFormat();
+
+                if (alignment == -1)
+                    format.Alignment = StringAlignment.Far;
+                else if (alignment == 0)
+                    format.Alignment = StringAlignment.Center;
+                else
+                    format.Alignment = StringAlignment.Near;
+
+                format.LineAlignment = StringAlignment.Center;
+
+                using SolidBrush outline = new SolidBrush(Color.FromArgb(220, 10, 20, 40));
+
+                g.DrawString(city.name, labelFont, outline, x - 1, y, format);
+                g.DrawString(city.name, labelFont, outline, x + 1, y, format);
+                g.DrawString(city.name, labelFont, outline, x, y - 1, format);
+                g.DrawString(city.name, labelFont, outline, x, y + 1, format);
+
+                g.DrawString(city.name, labelFont, Brushes.White, x, y, format);
+            }
+        }
+
+        private void DrawCalibration(Graphics g, RectangleF rect)
+        {
+            if (!chkCalibration.Checked || calibrationPoint == null)
+                return;
+
+            PointF point = new PointF(
+                rect.X + calibrationPoint.Value.X * rect.Width,
+                rect.Y + calibrationPoint.Value.Y * rect.Height
+            );
+
+            using Pen pen = new Pen(Color.Magenta, 2);
+
+            g.DrawLine(
+                pen,
+                point.X - 9, point.Y,
+                point.X + 9, point.Y
+            );
+
+            g.DrawLine(
+                pen,
+                point.X, point.Y - 9,
+                point.X, point.Y + 9
+            );
         }
     }
 }
