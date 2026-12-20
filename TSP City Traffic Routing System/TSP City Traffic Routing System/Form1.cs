@@ -768,6 +768,7 @@ namespace TSP_City_Traffic_Routing_System
                 CancelButton = closeButton
             };
             dlg.Controls.Add(layout);
+            PrepareFadeIn(dlg);
             dlg.ShowDialog(this);
         }
 
@@ -1039,8 +1040,11 @@ namespace TSP_City_Traffic_Routing_System
             if (rect.IsEmpty)
                 return;
 
+            TrackSelectionChanges();
+
             DrawMap(g, rect);
             DrawRoute(g, rect);
+            DrawEffects(g, rect);
             DrawCities(g, rect);
             DrawCityNames(g, rect);
         }
@@ -1049,7 +1053,7 @@ namespace TSP_City_Traffic_Routing_System
         {
             if (mapImage != null)
             {
-                g.DrawImage(mapImage, rect);
+                DrawCachedMap(g, rect, mapImage);
             }
             else
             {
@@ -1096,12 +1100,7 @@ namespace TSP_City_Traffic_Routing_System
                 .Select(p => new PointF(rect.X + p.X * rect.Width, rect.Y + p.Y * rect.Height))
                 .ToArray();
 
-            using Pen pen = new Pen(routeColor, 4);
-            pen.StartCap = LineCap.Round;
-            pen.EndCap = LineCap.Round;
-            pen.LineJoin = LineJoin.Round;
-
-            g.DrawLines(pen, points);
+            RenderRoute(g, points);
         }
 
         private void DrawCities(Graphics g, RectangleF rect)
@@ -1143,9 +1142,19 @@ namespace TSP_City_Traffic_Routing_System
                 return;
 
             PointF point = GetCityPoint(city, rect);
+            radius = AnimatedRadius(city, radius);
 
             using SolidBrush brush = new SolidBrush(color);
             using Pen pen = new Pen(Color.White, 2);
+            using SolidBrush shadow = new SolidBrush(Color.FromArgb(50, 10, 20, 40));
+
+            g.FillEllipse(
+                shadow,
+                point.X - radius - 0.5f,
+                point.Y - radius + 1.5f,
+                radius * 2 + 1,
+                radius * 2 + 1
+            );
 
             g.FillEllipse(
                 brush,
@@ -1211,7 +1220,9 @@ namespace TSP_City_Traffic_Routing_System
                 g.DrawString(city.name, labelFont, outline, x, y - 1, format);
                 g.DrawString(city.name, labelFont, outline, x, y + 1, format);
 
-                g.DrawString(city.name, labelFont, Brushes.White, x, y, format);
+                using SolidBrush text = new SolidBrush(city == hoveredCity ? hoverColor : Color.White);
+
+                g.DrawString(city.name, labelFont, text, x, y, format);
             }
         }
 
