@@ -383,9 +383,285 @@ namespace TSP_City_Traffic_Routing_System
             FindRoute(startCity, destinations);
         }
 
+        // Exact TSP with dynamic programming (Held-Karp), as covered in the lecture.
+        // Time O(n^2 * 2^n), space O(n * 2^n). Slide 20 shows DP stays practical up to ~20 cities.
+        private const int MaxTourCities = 20;
+
         private void FindRoute(vertices start, List<vertices> destinations)
         {
-            SetStatus("Algorithm not implemented yet.");
+            List<vertices> tour = new List<vertices> { start };
+
+            foreach (vertices city in destinations)
+            {
+                if (city != start && !tour.Contains(city))
+                    tour.Add(city);
+            }
+
+            if (tour.Count < 2)
+            {
+                SetStatus("Pick at least one destination to build a tour.", true);
+                return;
+            }
+
+            if (tour.Count > MaxTourCities)
+            {
+                SetStatus("Too many cities for exact DP (limit is " + MaxTourCities + ").", true);
+
+                MessageBox.Show(
+                    "Dynamic programming needs O(n * 2^n) time and memory, so the exact\n" +
+                    "algorithm is only used up to " + MaxTourCities + " cities.\n\n" +
+                    "You selected " + tour.Count + " cities. Uncheck a few and try again.",
+                    "Too Many Cities",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                return;
+            }
+
+            Dictionary<int, int> indexOf = new Dictionary<int, int>();
+
+            for (int i = 0; i < cities.Count; i++)
+                indexOf[cities[i].id] = i;
+
+            // The JSON only links bordering governorates, but the DP needs a distance
+            // for every pair, so fill the matrix with shortest road paths first.
+            (double[,] road, int[,] next) = BuildAllPairsShortestPaths(indexOf);
+
+            double[,] d = new double[tour.Count, tour.Count];
+
+            for (int i = 0; i < tour.Count; i++)
+            {
+                for (int j = 0; j < tour.Count; j++)
+                {
+                    d[i, j] = road[indexOf[tour[i].id], indexOf[tour[j].id]];
+
+                    if (i != j && !double.IsFinite(d[i, j]))
+                    {
+                        SetStatus("No road connects " + tour[i].name + " to " + tour[j].name + ".", true);
+                        return;
+                    }
+                }
+            }
+
+            if (!RunHeldKarp(d, out int[] order, out double total))
+                return;
+
+            DrawRoute(ExpandTour(tour, order, indexOf, next));
+
+            List<string> names = new List<string> { start.name };
+
+            foreach (int stop in order)
+                names.Add(tour[stop + 1].name);
+
+            names.Add(start.name);
+
+            SetStatus(string.Format(
+                System.Globalization.CultureInfo.InvariantCulture,
+                "Optimal tour (Held-Karp DP): {0:N0} km, {1} cities.\n{2}",
+                total,
+                tour.Count,
+                string.Join(" → ", names)
+            ));
+        }
+
+        // Floyd-Warshall: shortest distance between every pair of governorates,
+        // plus the next hop so each leg can be expanded into real roads.
+        private (double[,] distance, int[,] next) BuildAllPairsShortestPaths(
+            Dictionary<int, int> indexOf)
+        {
+            int n = cities.Count;
+
+            double[,] distance = new double[n, n];
+            int[,] next = new int[n, n];
+
+            for (int i = 0; i < n; i++)
+            {
+                for (int j = 0; j < n; j++)
+                {
+                    distance[i, j] = i == j ? 0 : double.PositiveInfinity;
+                    next[i, j] = -1;
+                }
+            }
+
+            foreach (vertices city in cities)
+            {
+                int from = indexOf[city.id];
+
+                foreach (edges edge in city.edges)
+                {
+                    if (!indexOf.TryGetValue(edge.to, out int to))
+                        continue;
+
+                    double weight = edge.weight ?? double.PositiveInfinity;
+
+                    if (weight < distance[from, to])
+                    {
+                        distance[from, to] = weight;
+                        next[from, to] = to;
+                    }
+                }
+            }
+
+            for (int k = 0; k < n; k++)
+            {
+                for (int i = 0; i < n; i++)
+                {
+                    for (int j = 0; j < n; j++)
+                    {
+                        if (distance[i, k] + distance[k, j] < distance[i, j])
+                        {
+                            distance[i, j] = distance[i, k] + distance[k, j];
+                            next[i, j] = next[i, k];
+                        }
+                    }
+                }
+            }
+
+            return (distance, next);
+        }
+
+        // C(S, i) = minimum cost of starting at city 1, visiting every city in S
+        // and ending at city i. City 0 of the tour is the fixed start city.
+        private bool RunHeldKarp(double[,] d, out int[] order, out double total)
+        {
+            int m = d.GetLength(0) - 1;          // cities after the start
+            int subsets = 1 << m;
+
+            double[,] cost = new double[subsets, m];
+            int[,] previous = new int[subsets, m];
+
+            for (int mask = 0; mask < subsets; mask++)
+            {
+                for (int i = 0; i < m; i++)
+                {
+                    cost[mask, i] = double.PositiveInfinity;
+                    previous[mask, i] = -1;
+                }
+            }
+
+            // Base case: only the start city and city i -> direct road.
+            for (int i = 0; i < m; i++)
+                cost[1 << i, i] = d[0, i + 1];
+
+            for (int mask = 1; mask < subsets; mask++)
+            {
+                for (int i = 0; i < m; i++)
+                {
+                    if ((mask & (1 << i)) == 0)
+                        continue;
+
+                    int withoutI = mask ^ (1 << i);
+
+                    if (withoutI == 0)
+                        continue;
+
+                    for (int j = 0; j < m; j++)
+                    {
+                        if ((withoutI & (1 << j)) == 0)
+                            continue;
+
+                        double candidate = cost[withoutI, j] + d[j + 1, i + 1];
+
+                        if (candidate < cost[mask, i])
+                        {
+                            cost[mask, i] = candidate;
+                            previous[mask, i] = j;
+                        }
+                    }
+                }
+            }
+
+            // Every city visited: pick the cheapest last city, then go home.
+            int full = subsets - 1;
+
+            double best = double.PositiveInfinity;
+            int last = -1;
+
+            for (int i = 0; i < m; i++)
+            {
+                double candidate = cost[full, i] + d[i + 1, 0];
+
+                if (candidate < best)
+                {
+                    best = candidate;
+                    last = i;
+                }
+            }
+
+            if (last < 0 || !double.IsFinite(best))
+            {
+                order = Array.Empty<int>();
+                total = 0;
+
+                SetStatus("No complete tour exists for this selection.", true);
+
+                return false;
+            }
+
+            // Trace the stored choices backwards to recover the optimal tour.
+            List<int> reversed = new List<int>();
+
+            int maskNow = full;
+            int current = last;
+
+            while (true)
+            {
+                reversed.Add(current);
+
+                int step = previous[maskNow, current];
+
+                if (step < 0)
+                    break;
+
+                maskNow ^= (1 << current);
+                current = step;
+            }
+
+            reversed.Reverse();
+
+            order = reversed.ToArray();
+            total = best;
+
+            return true;
+        }
+
+        // Turns the city sequence into the full road path, inserting the
+        // intermediate governorates travelled through between two stops.
+        private List<int> ExpandTour(
+            List<vertices> tour,
+            int[] order,
+            Dictionary<int, int> indexOf,
+            int[,] next)
+        {
+            List<int> sequence = new List<int> { 0 };
+
+            // Held-Karp indexes the cities after the start from 0, so shift back
+            // to positions in the tour (start city sits at position 0).
+            foreach (int stop in order)
+                sequence.Add(stop + 1);
+
+            sequence.Add(0);
+
+            List<int> path = new List<int> { tour[0].id };
+
+            for (int step = 0; step < sequence.Count - 1; step++)
+            {
+                int from = indexOf[tour[sequence[step]].id];
+                int to = indexOf[tour[sequence[step + 1]].id];
+
+                int hop = next[from, to];
+
+                while (hop != -1 && hop != to)
+                {
+                    path.Add(cities[hop].id);
+                    hop = next[hop, to];
+                }
+
+                path.Add(tour[sequence[step + 1]].id);
+            }
+
+            return path;
         }
 
         public void DrawRoute(List<int> cityIds)
