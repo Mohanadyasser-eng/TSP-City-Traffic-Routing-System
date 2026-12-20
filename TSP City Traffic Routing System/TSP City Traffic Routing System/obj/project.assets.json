@@ -8,23 +8,23 @@
     "net10.0-windows": []
   },
   "packageFolders": {
-    "C:\\Users\\Zoomax\\.nuget\\packages\\": {},
+    "C:\\Users\\loq\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Zoomax\\Documents\\CS312x\\TSP-City-Traffic-Routing-System\\TSP City Traffic Routing System\\TSP City Traffic Routing System\\TSP City Traffic Routing System.csproj",
+      "projectUniqueName": "E:\\STUDY\\ALGO\\TSP-City-Traffic-Routing-System\\TSP City Traffic Routing System\\TSP City Traffic Routing System\\TSP City Traffic Routing System.csproj",
       "projectName": "TSP City Traffic Routing System",
-      "projectPath": "C:\\Users\\Zoomax\\Documents\\CS312x\\TSP-City-Traffic-Routing-System\\TSP City Traffic Routing System\\TSP City Traffic Routing System\\TSP City Traffic Routing System.csproj",
-      "packagesPath": "C:\\Users\\Zoomax\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Zoomax\\Documents\\CS312x\\TSP-City-Traffic-Routing-System\\TSP City Traffic Routing System\\TSP City Traffic Routing System\\obj\\",
+      "projectPath": "E:\\STUDY\\ALGO\\TSP-City-Traffic-Routing-System\\TSP City Traffic Routing System\\TSP City Traffic Routing System\\TSP City Traffic Routing System.csproj",
+      "packagesPath": "C:\\Users\\loq\\.nuget\\packages\\",
+      "outputPath": "E:\\STUDY\\ALGO\\TSP-City-Traffic-Routing-System\\TSP City Traffic Routing System\\TSP City Traffic Routing System\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\Zoomax\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\loq\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -52,7 +52,7 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "10.0.300"
+      "SdkAnalysisLevel": "11.0.100"
     },
     "frameworks": {
       "net10.0-windows": {
@@ -77,7 +77,7 @@
             "privateAssets": "none"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.302/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",

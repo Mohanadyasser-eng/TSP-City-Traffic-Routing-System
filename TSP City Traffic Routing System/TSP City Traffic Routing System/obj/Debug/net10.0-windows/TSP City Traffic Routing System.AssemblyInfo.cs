@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TSP City Traffic Routing System")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+60e64c4d19ffbe1a5f54b79928168fe5f4c3cf55")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b02143d6c751033c67115b0b26d179143ad57be6")]
 [assembly: System.Reflection.AssemblyProductAttribute("TSP City Traffic Routing System")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TSP City Traffic Routing System")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

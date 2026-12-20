@@ -1,0 +1,973 @@
+{
+  "metadata": {
+    "title": "Egypt Governorates Direct Highway Corridor Distance Graph with Road Names",
+    "vertex_count": 27,
+    "edge_rule": "Direct national highway or expressway corridor connecting two governorate downtowns without passing through intermediate downtowns.",
+    "weight_rule": "Approximate real highway driving distance between the two governorate capitals (downtowns), in km.",
+    "coordinates": "Omitted as requested."
+  },
+  "vertices": [
+    {
+      "id": 1,
+      "name": "Cairo",
+      "edges": [
+        {
+          "to": 2,
+          "distance_km": 5,
+          "route_name": "6th of October Bridge / Qasr El Nil Bridge"
+        },
+        {
+          "to": 3,
+          "distance_km": 220,
+          "route_name": "Cairo - Alexandria Desert Road"
+        },
+        {
+          "to": 4,
+          "distance_km": 55,
+          "route_name": "Shubra - Banha Free Road / Cairo - Alexandria Agricultural Road"
+        },
+        {
+          "to": 5,
+          "distance_km": 85,
+          "route_name": "Cairo - Alexandria Agricultural Road / Qalyub - Bagour Road"
+        },
+        {
+          "to": 6,
+          "distance_km": 95,
+          "route_name": "Cairo - Alexandria Agricultural Road"
+        },
+        {
+          "to": 8,
+          "distance_km": 130,
+          "route_name": "Shubra - Banha Free Road / Banha - Mit Ghamr - Mansoura Road"
+        },
+        {
+          "to": 9,
+          "distance_km": 200,
+          "route_name": "Banha - Mansoura - Damietta Highway"
+        },
+        {
+          "to": 10,
+          "distance_km": 200,
+          "route_name": "Cairo - Ismailia Desert Road / 30 June Axis"
+        },
+        {
+          "to": 11,
+          "distance_km": 125,
+          "route_name": "Cairo - Ismailia Desert Road"
+        },
+        {
+          "to": 12,
+          "distance_km": 135,
+          "route_name": "Cairo - Suez Desert Road"
+        },
+        {
+          "to": 13,
+          "distance_km": 85,
+          "route_name": "Cairo - Bilbeis Desert Road"
+        },
+        {
+          "to": 15,
+          "distance_km": 505,
+          "route_name": "Cairo - Suez Road / Ahmed Hamdi Tunnel / El Tor Coastal Highway"
+        },
+        {
+          "to": 16,
+          "distance_km": 460,
+          "route_name": "El Galala Highway / Zafarana - Hurghada Coastal Road"
+        },
+        {
+          "to": 24,
+          "distance_km": 375,
+          "route_name": "Cairo - Assiut Eastern Desert Road (Route 75M)"
+        },
+        {
+          "to": 25,
+          "distance_km": 245,
+          "route_name": "Cairo - Assiut Eastern Desert Road (Route 75M)"
+        },
+        {
+          "to": 26,
+          "distance_km": 125,
+          "route_name": "Helwan - Kuraimat Road / Eastern Desert Highway (Route 75M)"
+        },
+        {
+          "to": 27,
+          "distance_km": 100,
+          "route_name": "Cairo - Faiyum Desert Road"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Giza",
+      "edges": [
+        {
+          "to": 1,
+          "distance_km": 5,
+          "route_name": "6th of October Bridge / Qasr El Nil Bridge"
+        },
+        {
+          "to": 3,
+          "distance_km": 215,
+          "route_name": "26th of July Corridor / Cairo - Alexandria Desert Road"
+        },
+        {
+          "to": 4,
+          "distance_km": 60,
+          "route_name": "Ring Road / Shubra - Banha Free Road"
+        },
+        {
+          "to": 5,
+          "distance_km": 80,
+          "route_name": "El Khatatba Road / Cairo - Alexandria Desert Road"
+        },
+        {
+          "to": 17,
+          "distance_km": 165,
+          "route_name": "Cairo - Alexandria Desert Road / Damanhour Road"
+        },
+        {
+          "to": 18,
+          "distance_km": 445,
+          "route_name": "Rod El Farag - El Dabaa Axis / International Coastal Road"
+        },
+        {
+          "to": 19,
+          "distance_km": 600,
+          "route_name": "Cairo - Assiut Western Desert Road (Route 75M) / Assiut - Kharga Road (Route 60M)"
+        },
+        {
+          "to": 24,
+          "distance_km": 370,
+          "route_name": "Cairo - Assiut Western Desert Road (Route 75M)"
+        },
+        {
+          "to": 25,
+          "distance_km": 240,
+          "route_name": "Cairo - Assiut Western Desert Road (Route 75M)"
+        },
+        {
+          "to": 26,
+          "distance_km": 130,
+          "route_name": "Aswan Western Agricultural Road (Giza - Beni Suef Road)"
+        },
+        {
+          "to": 27,
+          "distance_km": 95,
+          "route_name": "Cairo - Faiyum Desert Road"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Alexandria",
+      "edges": [
+        {
+          "to": 1,
+          "distance_km": 220,
+          "route_name": "Cairo - Alexandria Desert Road"
+        },
+        {
+          "to": 2,
+          "distance_km": 215,
+          "route_name": "26th of July Corridor / Cairo - Alexandria Desert Road"
+        },
+        {
+          "to": 6,
+          "distance_km": 125,
+          "route_name": "Alexandria - Tanta Agricultural Road"
+        },
+        {
+          "to": 7,
+          "distance_km": 135,
+          "route_name": "International Coastal Road / Rashid - Desouk Road"
+        },
+        {
+          "to": 17,
+          "distance_km": 65,
+          "route_name": "Alexandria - Damanhour Agricultural Road"
+        },
+        {
+          "to": 18,
+          "distance_km": 290,
+          "route_name": "International Coastal Road (Alexandria - Marsa Matrouh Road)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Qalyubia",
+      "edges": [
+        {
+          "to": 1,
+          "distance_km": 55,
+          "route_name": "Shubra - Banha Free Road / Cairo - Alexandria Agricultural Road"
+        },
+        {
+          "to": 2,
+          "distance_km": 60,
+          "route_name": "Ring Road / Shubra - Banha Free Road"
+        },
+        {
+          "to": 5,
+          "distance_km": 35,
+          "route_name": "Banha - Bagour - Shibin El Kom Road"
+        },
+        {
+          "to": 6,
+          "distance_km": 45,
+          "route_name": "Cairo - Alexandria Agricultural Road"
+        },
+        {
+          "to": 8,
+          "distance_km": 75,
+          "route_name": "Banha - Mit Ghamr - Mansoura Road"
+        },
+        {
+          "to": 13,
+          "distance_km": 45,
+          "route_name": "Banha - Minya El Qamh - Zagazig Road"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Monufia",
+      "edges": [
+        {
+          "to": 1,
+          "distance_km": 85,
+          "route_name": "Cairo - Alexandria Agricultural Road / Qalyub - Bagour Road"
+        },
+        {
+          "to": 2,
+          "distance_km": 80,
+          "route_name": "El Khatatba Road / Cairo - Alexandria Desert Road"
+        },
+        {
+          "to": 4,
+          "distance_km": 35,
+          "route_name": "Banha - Bagour - Shibin El Kom Road"
+        },
+        {
+          "to": 6,
+          "distance_km": 30,
+          "route_name": "Shibin El Kom - Tanta Road"
+        },
+        {
+          "to": 17,
+          "distance_km": 90,
+          "route_name": "Sadat City - Kafr El Zayat - Damanhour Corridor"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Gharbia",
+      "edges": [
+        {
+          "to": 1,
+          "distance_km": 95,
+          "route_name": "Cairo - Alexandria Agricultural Road"
+        },
+        {
+          "to": 3,
+          "distance_km": 125,
+          "route_name": "Alexandria - Tanta Agricultural Road"
+        },
+        {
+          "to": 4,
+          "distance_km": 45,
+          "route_name": "Cairo - Alexandria Agricultural Road"
+        },
+        {
+          "to": 5,
+          "distance_km": 30,
+          "route_name": "Shibin El Kom - Tanta Road"
+        },
+        {
+          "to": 7,
+          "distance_km": 45,
+          "route_name": "Tanta - Qutour - Kafr El Sheikh Road"
+        },
+        {
+          "to": 8,
+          "distance_km": 55,
+          "route_name": "Tanta - Mahalla El Kubra - Mansoura Road"
+        },
+        {
+          "to": 17,
+          "distance_km": 60,
+          "route_name": "Cairo - Alexandria Agricultural Road (Tanta - Kafr El Zayat - Damanhour)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Kafr El Sheikh",
+      "edges": [
+        {
+          "to": 3,
+          "distance_km": 135,
+          "route_name": "International Coastal Road / Rashid - Desouk Road"
+        },
+        {
+          "to": 6,
+          "distance_km": 45,
+          "route_name": "Tanta - Qutour - Kafr El Sheikh Road"
+        },
+        {
+          "to": 8,
+          "distance_km": 65,
+          "route_name": "Kafr El Sheikh - Biyala - Sherbin - Mansoura Road"
+        },
+        {
+          "to": 9,
+          "distance_km": 115,
+          "route_name": "International Coastal Road"
+        },
+        {
+          "to": 17,
+          "distance_km": 55,
+          "route_name": "Kafr El Sheikh - Desouk - Damanhour Road"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Dakahlia",
+      "edges": [
+        {
+          "to": 1,
+          "distance_km": 130,
+          "route_name": "Shubra - Banha Free Road / Banha - Mit Ghamr - Mansoura Road"
+        },
+        {
+          "to": 4,
+          "distance_km": 75,
+          "route_name": "Banha - Mit Ghamr - Mansoura Road"
+        },
+        {
+          "to": 6,
+          "distance_km": 55,
+          "route_name": "Tanta - Mahalla El Kubra - Mansoura Road"
+        },
+        {
+          "to": 7,
+          "distance_km": 65,
+          "route_name": "Kafr El Sheikh - Biyala - Sherbin - Mansoura Road"
+        },
+        {
+          "to": 9,
+          "distance_km": 70,
+          "route_name": "Mansoura - Damietta Road (East/West Nile Branch)"
+        },
+        {
+          "to": 10,
+          "distance_km": 125,
+          "route_name": "Mansoura - Damietta Road / International Coastal Road"
+        },
+        {
+          "to": 13,
+          "distance_km": 65,
+          "route_name": "Mansoura - Sinbillawin - Zagazig Road"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Damietta",
+      "edges": [
+        {
+          "to": 1,
+          "distance_km": 200,
+          "route_name": "Banha - Mansoura - Damietta Highway"
+        },
+        {
+          "to": 7,
+          "distance_km": 115,
+          "route_name": "International Coastal Road"
+        },
+        {
+          "to": 8,
+          "distance_km": 70,
+          "route_name": "Mansoura - Damietta Road (East/West Nile Branch)"
+        },
+        {
+          "to": 10,
+          "distance_km": 65,
+          "route_name": "International Coastal Road (Damietta - Port Said)"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Port Said",
+      "edges": [
+        {
+          "to": 1,
+          "distance_km": 200,
+          "route_name": "Cairo - Ismailia Desert Road / 30 June Axis"
+        },
+        {
+          "to": 8,
+          "distance_km": 125,
+          "route_name": "Mansoura - Damietta Road / International Coastal Road"
+        },
+        {
+          "to": 9,
+          "distance_km": 65,
+          "route_name": "International Coastal Road (Damietta - Port Said)"
+        },
+        {
+          "to": 11,
+          "distance_km": 80,
+          "route_name": "Port Said - Ismailia Canal Road (Treaty Road)"
+        },
+        {
+          "to": 12,
+          "distance_km": 170,
+          "route_name": "30 June Axis"
+        },
+        {
+          "to": 13,
+          "distance_km": 135,
+          "route_name": "30 June Axis / El Salhiya - Faqus - Zagazig Road"
+        },
+        {
+          "to": 14,
+          "distance_km": 170,
+          "route_name": "Port Said - El Qantara - El Arish Coastal Road"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Ismailia",
+      "edges": [
+        {
+          "to": 1,
+          "distance_km": 125,
+          "route_name": "Cairo - Ismailia Desert Road"
+        },
+        {
+          "to": 10,
+          "distance_km": 80,
+          "route_name": "Port Said - Ismailia Canal Road (Treaty Road)"
+        },
+        {
+          "to": 12,
+          "distance_km": 90,
+          "route_name": "Ismailia - Suez Canal Road"
+        },
+        {
+          "to": 13,
+          "distance_km": 80,
+          "route_name": "Ismailia - Abu Hammad - Zagazig Agricultural Road"
+        },
+        {
+          "to": 14,
+          "distance_km": 185,
+          "route_name": "El Qantara East - Bir El Abd - El Arish Road"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Suez",
+      "edges": [
+        {
+          "to": 1,
+          "distance_km": 135,
+          "route_name": "Cairo - Suez Desert Road"
+        },
+        {
+          "to": 10,
+          "distance_km": 170,
+          "route_name": "30 June Axis"
+        },
+        {
+          "to": 11,
+          "distance_km": 90,
+          "route_name": "Ismailia - Suez Canal Road"
+        },
+        {
+          "to": 14,
+          "distance_km": 290,
+          "route_name": "Suez - Mitla Pass - Nekhel - El Arish Road"
+        },
+        {
+          "to": 15,
+          "distance_km": 265,
+          "route_name": "Ahmed Hamdi Tunnel / Suez - Ras Sedr - El Tor Coastal Road"
+        },
+        {
+          "to": 16,
+          "distance_km": 340,
+          "route_name": "Suez - Ain Sokhna - Zafarana - Hurghada Coastal Road"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Sharqia",
+      "edges": [
+        {
+          "to": 1,
+          "distance_km": 85,
+          "route_name": "Cairo - Bilbeis Desert Road"
+        },
+        {
+          "to": 4,
+          "distance_km": 45,
+          "route_name": "Banha - Minya El Qamh - Zagazig Road"
+        },
+        {
+          "to": 8,
+          "distance_km": 65,
+          "route_name": "Mansoura - Sinbillawin - Zagazig Road"
+        },
+        {
+          "to": 10,
+          "distance_km": 135,
+          "route_name": "30 June Axis / El Salhiya - Faqus - Zagazig Road"
+        },
+        {
+          "to": 11,
+          "distance_km": 80,
+          "route_name": "Ismailia - Abu Hammad - Zagazig Agricultural Road"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "North Sinai",
+      "edges": [
+        {
+          "to": 10,
+          "distance_km": 170,
+          "route_name": "Port Said - El Qantara - El Arish Coastal Road"
+        },
+        {
+          "to": 11,
+          "distance_km": 185,
+          "route_name": "El Qantara East - Bir El Abd - El Arish Road"
+        },
+        {
+          "to": 12,
+          "distance_km": 290,
+          "route_name": "Suez - Mitla Pass - Nekhel - El Arish Road"
+        },
+        {
+          "to": 15,
+          "distance_km": 355,
+          "route_name": "El Arish - Nekhel - Saint Catherine - Wadi Feiran - El Tor Road"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "South Sinai",
+      "edges": [
+        {
+          "to": 1,
+          "distance_km": 505,
+          "route_name": "Cairo - Suez Road / Ahmed Hamdi Tunnel / El Tor Coastal Highway"
+        },
+        {
+          "to": 12,
+          "distance_km": 265,
+          "route_name": "Ahmed Hamdi Tunnel / Suez - Ras Sedr - El Tor Coastal Road"
+        },
+        {
+          "to": 14,
+          "distance_km": 355,
+          "route_name": "El Arish - Nekhel - Saint Catherine - Wadi Feiran - El Tor Road"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Red Sea",
+      "edges": [
+        {
+          "to": 1,
+          "distance_km": 460,
+          "route_name": "El Galala Highway / Zafarana - Hurghada Coastal Road"
+        },
+        {
+          "to": 12,
+          "distance_km": 340,
+          "route_name": "Suez - Ain Sokhna - Zafarana - Hurghada Coastal Road"
+        },
+        {
+          "to": 20,
+          "distance_km": 510,
+          "route_name": "Hurghada - Marsa Alam Coastal Road / Marsa Alam - Edfu Road"
+        },
+        {
+          "to": 21,
+          "distance_km": 285,
+          "route_name": "Hurghada - Safaga Road / Safaga - Qena - Luxor Highway"
+        },
+        {
+          "to": 22,
+          "distance_km": 220,
+          "route_name": "Hurghada - Safaga Road / Safaga - Qena Highway"
+        },
+        {
+          "to": 23,
+          "distance_km": 335,
+          "route_name": "Hurghada - Safaga Road / Safaga - Sohag Desert Highway"
+        },
+        {
+          "to": 24,
+          "distance_km": 390,
+          "route_name": "Hurghada - Safaga Road / Safaga - Assiut Desert Highway"
+        },
+        {
+          "to": 25,
+          "distance_km": 385,
+          "route_name": "Hurghada - Ras Gharib Road / Ras Gharib - Sheikh Fadl - Minya Road"
+        },
+        {
+          "to": 26,
+          "distance_km": 415,
+          "route_name": "Hurghada - Zafarana Road / Zafarana - Beni Suef Desert Road"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Beheira",
+      "edges": [
+        {
+          "to": 2,
+          "distance_km": 165,
+          "route_name": "Cairo - Alexandria Desert Road / Damanhour Road"
+        },
+        {
+          "to": 3,
+          "distance_km": 65,
+          "route_name": "Alexandria - Damanhour Agricultural Road"
+        },
+        {
+          "to": 5,
+          "distance_km": 90,
+          "route_name": "Sadat City - Kafr El Zayat - Damanhour Corridor"
+        },
+        {
+          "to": 6,
+          "distance_km": 60,
+          "route_name": "Cairo - Alexandria Agricultural Road (Tanta - Kafr El Zayat - Damanhour)"
+        },
+        {
+          "to": 7,
+          "distance_km": 55,
+          "route_name": "Kafr El Sheikh - Desouk - Damanhour Road"
+        },
+        {
+          "to": 18,
+          "distance_km": 360,
+          "route_name": "Wadi El Natrun - El Alamein Road / International Coastal Road"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Matrouh",
+      "edges": [
+        {
+          "to": 2,
+          "distance_km": 445,
+          "route_name": "Rod El Farag - El Dabaa Axis / International Coastal Road"
+        },
+        {
+          "to": 3,
+          "distance_km": 290,
+          "route_name": "International Coastal Road (Alexandria - Marsa Matrouh Road)"
+        },
+        {
+          "to": 17,
+          "distance_km": 360,
+          "route_name": "Wadi El Natrun - El Alamein Road / International Coastal Road"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "New Valley",
+      "edges": [
+        {
+          "to": 2,
+          "distance_km": 600,
+          "route_name": "Cairo - Assiut Western Desert Road (Route 75M) / Assiut - Kharga Road (Route 60M)"
+        },
+        {
+          "to": 20,
+          "distance_km": 540,
+          "route_name": "Kharga - Baris - Toshka - Aswan Desert Road"
+        },
+        {
+          "to": 21,
+          "distance_km": 340,
+          "route_name": "Kharga - Armant / Esna Desert Road"
+        },
+        {
+          "to": 24,
+          "distance_km": 235,
+          "route_name": "Assiut - Kharga Desert Road (Route 60M)"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Aswan",
+      "edges": [
+        {
+          "to": 16,
+          "distance_km": 510,
+          "route_name": "Hurghada - Marsa Alam Coastal Road / Marsa Alam - Edfu Road"
+        },
+        {
+          "to": 19,
+          "distance_km": 540,
+          "route_name": "Kharga - Baris - Toshka - Aswan Desert Road"
+        },
+        {
+          "to": 21,
+          "distance_km": 215,
+          "route_name": "Aswan - Luxor Eastern Desert Road / Agricultural Road"
+        },
+        {
+          "to": 22,
+          "distance_km": 280,
+          "route_name": "Aswan - Qena Eastern Desert Highway"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Luxor",
+      "edges": [
+        {
+          "to": 16,
+          "distance_km": 285,
+          "route_name": "Hurghada - Safaga Road / Safaga - Qena - Luxor Highway"
+        },
+        {
+          "to": 19,
+          "distance_km": 340,
+          "route_name": "Kharga - Armant / Esna Desert Road"
+        },
+        {
+          "to": 20,
+          "distance_km": 215,
+          "route_name": "Aswan - Luxor Eastern Desert Road / Agricultural Road"
+        },
+        {
+          "to": 22,
+          "distance_km": 65,
+          "route_name": "Luxor - Qena Agricultural / Eastern Desert Road"
+        },
+        {
+          "to": 23,
+          "distance_km": 210,
+          "route_name": "Luxor - Sohag Western Desert Highway"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Qena",
+      "edges": [
+        {
+          "to": 16,
+          "distance_km": 220,
+          "route_name": "Hurghada - Safaga Road / Safaga - Qena Highway"
+        },
+        {
+          "to": 20,
+          "distance_km": 280,
+          "route_name": "Aswan - Qena Eastern Desert Highway"
+        },
+        {
+          "to": 21,
+          "distance_km": 65,
+          "route_name": "Luxor - Qena Agricultural / Eastern Desert Road"
+        },
+        {
+          "to": 23,
+          "distance_km": 145,
+          "route_name": "Qena - Nag Hammadi - Sohag Agricultural / Desert Road"
+        },
+        {
+          "to": 24,
+          "distance_km": 245,
+          "route_name": "Qena - Assiut Western Desert Highway"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Sohag",
+      "edges": [
+        {
+          "to": 16,
+          "distance_km": 335,
+          "route_name": "Hurghada - Safaga Road / Safaga - Sohag Desert Highway"
+        },
+        {
+          "to": 21,
+          "distance_km": 210,
+          "route_name": "Luxor - Sohag Western Desert Highway"
+        },
+        {
+          "to": 22,
+          "distance_km": 145,
+          "route_name": "Qena - Nag Hammadi - Sohag Agricultural / Desert Road"
+        },
+        {
+          "to": 24,
+          "distance_km": 100,
+          "route_name": "Sohag - Assiut Agricultural / Western Desert Road"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Assiut",
+      "edges": [
+        {
+          "to": 1,
+          "distance_km": 375,
+          "route_name": "Cairo - Assiut Eastern Desert Road (Route 75M)"
+        },
+        {
+          "to": 2,
+          "distance_km": 370,
+          "route_name": "Cairo - Assiut Western Desert Road (Route 75M)"
+        },
+        {
+          "to": 16,
+          "distance_km": 390,
+          "route_name": "Hurghada - Safaga Road / Safaga - Assiut Desert Highway"
+        },
+        {
+          "to": 19,
+          "distance_km": 235,
+          "route_name": "Assiut - Kharga Desert Road (Route 60M)"
+        },
+        {
+          "to": 22,
+          "distance_km": 245,
+          "route_name": "Qena - Assiut Western Desert Highway"
+        },
+        {
+          "to": 23,
+          "distance_km": 100,
+          "route_name": "Sohag - Assiut Agricultural / Western Desert Road"
+        },
+        {
+          "to": 25,
+          "distance_km": 130,
+          "route_name": "Assiut - Minya Agricultural / Western Desert Road"
+        },
+        {
+          "to": 26,
+          "distance_km": 255,
+          "route_name": "Cairo - Assiut Western/Eastern Desert Road (Route 75M)"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Minya",
+      "edges": [
+        {
+          "to": 1,
+          "distance_km": 245,
+          "route_name": "Cairo - Assiut Eastern Desert Road (Route 75M)"
+        },
+        {
+          "to": 2,
+          "distance_km": 240,
+          "route_name": "Cairo - Assiut Western Desert Road (Route 75M)"
+        },
+        {
+          "to": 16,
+          "distance_km": 385,
+          "route_name": "Hurghada - Ras Gharib Road / Ras Gharib - Sheikh Fadl - Minya Road"
+        },
+        {
+          "to": 24,
+          "distance_km": 130,
+          "route_name": "Assiut - Minya Agricultural / Western Desert Road"
+        },
+        {
+          "to": 26,
+          "distance_km": 125,
+          "route_name": "Minya - Beni Suef Agricultural / Desert Road"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Beni Suef",
+      "edges": [
+        {
+          "to": 1,
+          "distance_km": 125,
+          "route_name": "Helwan - Kuraimat Road / Eastern Desert Highway (Route 75M)"
+        },
+        {
+          "to": 2,
+          "distance_km": 130,
+          "route_name": "Aswan Western Agricultural Road (Giza - Beni Suef Road)"
+        },
+        {
+          "to": 16,
+          "distance_km": 415,
+          "route_name": "Hurghada - Zafarana Road / Zafarana - Beni Suef Desert Road"
+        },
+        {
+          "to": 24,
+          "distance_km": 255,
+          "route_name": "Cairo - Assiut Western/Eastern Desert Road (Route 75M)"
+        },
+        {
+          "to": 25,
+          "distance_km": 125,
+          "route_name": "Minya - Beni Suef Agricultural / Desert Road"
+        },
+        {
+          "to": 27,
+          "distance_km": 45,
+          "route_name": "Beni Suef - Al Lahun - Faiyum Road"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Faiyum",
+      "edges": [
+        {
+          "to": 1,
+          "distance_km": 100,
+          "route_name": "Cairo - Faiyum Desert Road"
+        },
+        {
+          "to": 2,
+          "distance_km": 95,
+          "route_name": "Cairo - Faiyum Desert Road"
+        },
+        {
+          "to": 26,
+          "distance_km": 45,
+          "route_name": "Beni Suef - Al Lahun - Faiyum Road"
+        }
+      ]
+    }
+  ]
+}

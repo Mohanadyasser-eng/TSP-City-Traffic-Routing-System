@@ -14,6 +14,9 @@ namespace TSP_City_Traffic_Routing_System
 
             [JsonPropertyName("distance_km")]
             public double? weight;
+
+            [JsonPropertyName("route_name")]
+            public string? roadName;
         }
 
         public class vertices
@@ -39,7 +42,7 @@ namespace TSP_City_Traffic_Routing_System
 
         public List<vertices> cities = new List<vertices>();
 
-        private string JsonFileName = "egypt_governorates_distances.json";
+        private string JsonFileName = "egypt_governorates_direct_routes_with_streets.json";
         private string MapImageFileName = "Egypt.png";
 
         private Dictionary<string, PointF> CityPositions = new Dictionary<string, PointF>()
@@ -92,13 +95,27 @@ namespace TSP_City_Traffic_Routing_System
             ["Suez"] = new Point(12, 8)
         };
 
+        private Dictionary<string, List<PointF>> roadGeometry = new Dictionary<string, List<PointF>>();
+
+        private void LoadRoadGeometry()
+        {
+            string path = Path.Combine(AppContext.BaseDirectory, "road_geometry.json");
+            if (!File.Exists(path)) return;
+
+            var raw = JsonSerializer.Deserialize<Dictionary<string, List<float[]>>>(File.ReadAllText(path));
+            if (raw == null) return;
+
+            foreach (var kv in raw)
+                roadGeometry[kv.Key] = kv.Value.Select(p => new PointF(p[0], p[1])).ToList();
+        }
+
         private Image? mapImage;
         private Dictionary<int, PointF> cityPoints = new Dictionary<int, PointF>();
         private vertices? startCity;
         private List<vertices> destinations = new List<vertices>();
         private vertices? hoveredCity;
         private List<int> route = new List<int>();
-        private PointF? calibrationPoint;
+        private int routeTurnaroundIndex;
         private bool syncing = false;
 
         private Color normalColor = Color.FromArgb(47, 140, 255);
@@ -121,6 +138,7 @@ namespace TSP_City_Traffic_Routing_System
             LoadMap();
             BuildCityPositions();
             PopulateComboBoxes();
+            LoadRoadGeometry();
 
             mapCanvas.Paint += mapCanvas_Paint;
             mapCanvas.MouseMove += mapCanvas_MouseMove;
@@ -447,7 +465,9 @@ namespace TSP_City_Traffic_Routing_System
             if (!RunHeldKarp(d, out int[] order, out double total))
                 return;
 
-            DrawRoute(ExpandTour(tour, order, indexOf, next));
+            List<int> path = ExpandTour(tour, order, indexOf, next);
+            DrawRoute(path);
+            routeTurnaroundIndex = path.LastIndexOf(tour[order[order.Length - 1] + 1].id);
 
             List<string> names = new List<string> { start.name };
 
@@ -458,7 +478,7 @@ namespace TSP_City_Traffic_Routing_System
 
             SetStatus(string.Format(
                 System.Globalization.CultureInfo.InvariantCulture,
-                "Optimal tour (Held-Karp DP): {0:N0} km, {1} cities.\n{2}",
+                "Optimal tour: {0:N0} km, {1} cities.\n{2}",
                 total,
                 tour.Count,
                 string.Join(" → ", names)
@@ -667,8 +687,173 @@ namespace TSP_City_Traffic_Routing_System
         public void DrawRoute(List<int> cityIds)
         {
             route = new List<int>(cityIds);
-
+            routeTurnaroundIndex = route.Count - 1;
+            UpdateSummary();
             mapCanvas.Invalidate();
+        }
+
+        private void btnRouteDetails_Click(object? sender, EventArgs e)
+        {
+            if (route.Count > 1)
+                ShowRoadDetails("Route details", route);
+        }
+
+        private void ShowRoadDetails(string title, List<int> path)
+        {
+            int turnIndex = Math.Clamp(routeTurnaroundIndex, 0, path.Count - 1);
+            DataGridView outboundGrid = CreateRouteDetailsGrid();
+            DataGridView returnGrid = CreateRouteDetailsGrid();
+            double outboundDistance = AddRouteDetailsRows(outboundGrid, path, 0, turnIndex);
+            double returnDistance = AddRouteDetailsRows(returnGrid, path, turnIndex, path.Count - 1);
+
+            var heading = new Label
+            {
+                Dock = DockStyle.Fill,
+                Text = $"Total distance: {outboundDistance + returnDistance:0.#} km",
+                Font = new Font("Segoe UI Semibold", 11f, FontStyle.Bold),
+                ForeColor = Color.FromArgb(24, 40, 68),
+                TextAlign = ContentAlignment.MiddleLeft
+            };
+
+            Panel outboundSection = CreateRouteSection(
+                $"Going route  •  {outboundDistance:0.#} km", outboundGrid);
+            Panel returnSection = CreateRouteSection(
+                $"Returning route  •  {returnDistance:0.#} km", returnGrid);
+
+            var closeButton = new Button
+            {
+                Text = "Close",
+                DialogResult = DialogResult.OK,
+                Width = 100,
+                Height = 36,
+                Anchor = AnchorStyles.Right | AnchorStyles.Bottom,
+                BackColor = Color.FromArgb(37, 99, 235),
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Cursor = Cursors.Hand
+            };
+            closeButton.FlatAppearance.BorderSize = 0;
+
+            var footer = new Panel { Dock = DockStyle.Fill };
+            footer.Controls.Add(closeButton);
+            footer.Resize += (sender, args) =>
+                closeButton.Location = new Point(footer.ClientSize.Width - closeButton.Width, 4);
+
+            var layout = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 4,
+                Padding = new Padding(20),
+                BackColor = Color.White
+            };
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 40));
+            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
+            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 44));
+            layout.Controls.Add(heading, 0, 0);
+            layout.Controls.Add(outboundSection, 0, 1);
+            layout.Controls.Add(returnSection, 0, 2);
+            layout.Controls.Add(footer, 0, 3);
+
+            using var dlg = new Form
+            {
+                Text = title,
+                ClientSize = new Size(900, 650),
+                MinimumSize = new Size(700, 520),
+                StartPosition = FormStartPosition.CenterParent,
+                BackColor = Color.White,
+                Font = new Font("Segoe UI", 10f),
+                AcceptButton = closeButton,
+                CancelButton = closeButton
+            };
+            dlg.Controls.Add(layout);
+            dlg.ShowDialog(this);
+        }
+
+        private DataGridView CreateRouteDetailsGrid()
+        {
+            var grid = new DataGridView
+            {
+                Dock = DockStyle.Fill,
+                ReadOnly = true,
+                AllowUserToAddRows = false,
+                AllowUserToDeleteRows = false,
+                AllowUserToResizeRows = false,
+                RowHeadersVisible = false,
+                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+                BackgroundColor = Color.White,
+                BorderStyle = BorderStyle.None,
+                CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal,
+                ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None,
+                EnableHeadersVisualStyles = false,
+                SelectionMode = DataGridViewSelectionMode.FullRowSelect,
+                MultiSelect = false,
+                Font = new Font("Segoe UI", 9f),
+                GridColor = Color.FromArgb(230, 234, 241)
+            };
+
+            grid.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(37, 99, 235);
+            grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            grid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI Semibold", 9f, FontStyle.Bold);
+            grid.ColumnHeadersDefaultCellStyle.Padding = new Padding(5);
+            grid.DefaultCellStyle.Padding = new Padding(5);
+            grid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(219, 234, 254);
+            grid.DefaultCellStyle.SelectionForeColor = Color.FromArgb(24, 40, 68);
+            grid.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 249, 252);
+            grid.RowTemplate.Height = 30;
+
+            grid.Columns.Add("stop", "#");
+            grid.Columns.Add("from", "From");
+            grid.Columns.Add("to", "To");
+            grid.Columns.Add("road", "Road");
+            grid.Columns.Add("distance", "Distance (km)");
+            grid.Columns[0].FillWeight = 35;
+            grid.Columns[1].FillWeight = 120;
+            grid.Columns[2].FillWeight = 120;
+            grid.Columns[3].FillWeight = 160;
+            grid.Columns[4].FillWeight = 75;
+            return grid;
+        }
+
+        private Panel CreateRouteSection(string title, DataGridView grid)
+        {
+            var heading = new Label
+            {
+                Dock = DockStyle.Top,
+                Height = 30,
+                Text = title,
+                Font = new Font("Segoe UI Semibold", 10f, FontStyle.Bold),
+                ForeColor = Color.FromArgb(70, 82, 105),
+                TextAlign = ContentAlignment.MiddleLeft
+            };
+
+            var section = new Panel { Dock = DockStyle.Fill, Padding = new Padding(0, 0, 0, 6) };
+            section.Controls.Add(grid);
+            section.Controls.Add(heading);
+            return section;
+        }
+
+        private double AddRouteDetailsRows(DataGridView grid, List<int> path, int firstIndex, int lastIndex)
+        {
+            double totalDistance = 0;
+            for (int i = firstIndex; i < lastIndex; i++)
+            {
+                vertices? from = cities.Find(city => city.id == path[i]);
+                vertices? to = cities.Find(city => city.id == path[i + 1]);
+                edges? edge = from?.edges.Find(item => item.to == path[i + 1]);
+                double distance = edge?.weight ?? 0;
+                totalDistance += distance;
+
+                grid.Rows.Add(
+                    i - firstIndex + 1,
+                    from?.name ?? "Unknown city",
+                    to?.name ?? "Unknown city",
+                    edge?.roadName ?? "Unnamed road",
+                    distance.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture));
+            }
+
+            return totalDistance;
         }
 
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
@@ -717,6 +902,10 @@ namespace TSP_City_Traffic_Routing_System
                 : "Destinations: " + destinations.Count + " selected";
 
             btnFindRoute.Enabled = startCity != null && destinations.Count > 0;
+            btnRouteDetails.Enabled = route.Count > 1;
+            btnRouteDetails.BackColor = btnRouteDetails.Enabled
+                ? Color.FromArgb(37, 99, 235)
+                : Color.FromArgb(170, 180, 200);
 
             btnFindRoute.BackColor = btnFindRoute.Enabled
                 ? Color.FromArgb(37, 99, 235)
@@ -736,54 +925,6 @@ namespace TSP_City_Traffic_Routing_System
             lblStatus.BackColor = warning
                 ? Color.FromArgb(254, 243, 199)
                 : Color.FromArgb(237, 241, 247);
-        }
-
-        private void chkCalibration_CheckedChanged(object? sender, EventArgs e)
-        {
-            calibrationPoint = null;
-
-            if (chkCalibration.Checked)
-                SetStatus("Calibration ON: click anywhere inside the map.");
-            else
-                SetStatus("Calibration OFF.");
-
-            mapCanvas.Cursor = Cursors.Default;
-
-            mapCanvas.Invalidate();
-        }
-
-        private void HandleCalibration(Point mouse)
-        {
-            RectangleF rect = GetImageRect();
-
-            if (!rect.Contains(mouse))
-            {
-                SetStatus("Click inside the map.", true);
-                return;
-            }
-
-            float x = (mouse.X - rect.X) / rect.Width;
-            float y = (mouse.Y - rect.Y) / rect.Height;
-
-            calibrationPoint = new PointF(x, y);
-
-            string result = string.Format(
-                System.Globalization.CultureInfo.InvariantCulture,
-                "({0:0.000}f, {1:0.000}f)",
-                x, y
-            );
-
-            try
-            {
-                Clipboard.SetText(result);
-                SetStatus("Position: " + result + "\nCopied to clipboard.");
-            }
-            catch
-            {
-                SetStatus("Position: " + result);
-            }
-
-            mapCanvas.Invalidate();
         }
 
         private RectangleF GetImageRect()
@@ -848,12 +989,6 @@ namespace TSP_City_Traffic_Routing_System
 
         private void mapCanvas_MouseMove(object? sender, MouseEventArgs e)
         {
-            if (chkCalibration.Checked)
-            {
-                mapCanvas.Cursor = Cursors.Cross;
-                return;
-            }
-
             vertices? city = GetClickedCity(e.Location);
 
             if (city != hoveredCity)
@@ -880,12 +1015,6 @@ namespace TSP_City_Traffic_Routing_System
             if (e.Button != MouseButtons.Left &&
                 e.Button != MouseButtons.Right)
                 return;
-
-            if (chkCalibration.Checked)
-            {
-                HandleCalibration(e.Location);
-                return;
-            }
 
             vertices? city = GetClickedCity(e.Location);
 
@@ -914,7 +1043,6 @@ namespace TSP_City_Traffic_Routing_System
             DrawRoute(g, rect);
             DrawCities(g, rect);
             DrawCityNames(g, rect);
-            DrawCalibration(g, rect);
         }
 
         private void DrawMap(Graphics g, RectangleF rect)
@@ -941,25 +1069,39 @@ namespace TSP_City_Traffic_Routing_System
             if (route.Count < 2)
                 return;
 
-            List<PointF> points = new List<PointF>();
+            List<PointF> fractions = new List<PointF>();
 
-            foreach (int id in route)
+            for (int i = 0; i < route.Count - 1; i++)
             {
-                vertices? city = cities.Find(c => c.id == id);
+                int a = route[i], b = route[i + 1];
+                string key = Math.Min(a, b) + "-" + Math.Max(a, b);
 
-                if (city != null && cityPoints.ContainsKey(id))
-                    points.Add(GetCityPoint(city, rect));
+                if (roadGeometry.TryGetValue(key, out List<PointF>? geo))
+                {
+                    List<PointF> seg = new List<PointF>(geo);
+                    if (a > b) seg.Reverse();          // file stores the smaller id first
+                    fractions.AddRange(seg);
+                }
+                else
+                {
+                    if (cityPoints.ContainsKey(a)) fractions.Add(cityPoints[a]);
+                    if (cityPoints.ContainsKey(b)) fractions.Add(cityPoints[b]);
+                }
             }
 
-            if (points.Count < 2)
+            if (fractions.Count < 2)
                 return;
 
-            using Pen pen = new Pen(routeColor, 5);
+            PointF[] points = fractions
+                .Select(p => new PointF(rect.X + p.X * rect.Width, rect.Y + p.Y * rect.Height))
+                .ToArray();
 
+            using Pen pen = new Pen(routeColor, 4);
             pen.StartCap = LineCap.Round;
             pen.EndCap = LineCap.Round;
+            pen.LineJoin = LineJoin.Round;
 
-            g.DrawLines(pen, points.ToArray());
+            g.DrawLines(pen, points);
         }
 
         private void DrawCities(Graphics g, RectangleF rect)
@@ -1073,29 +1215,5 @@ namespace TSP_City_Traffic_Routing_System
             }
         }
 
-        private void DrawCalibration(Graphics g, RectangleF rect)
-        {
-            if (!chkCalibration.Checked || calibrationPoint == null)
-                return;
-
-            PointF point = new PointF(
-                rect.X + calibrationPoint.Value.X * rect.Width,
-                rect.Y + calibrationPoint.Value.Y * rect.Height
-            );
-
-            using Pen pen = new Pen(Color.Magenta, 2);
-
-            g.DrawLine(
-                pen,
-                point.X - 9, point.Y,
-                point.X + 9, point.Y
-            );
-
-            g.DrawLine(
-                pen,
-                point.X, point.Y - 9,
-                point.X, point.Y + 9
-            );
-        }
     }
 }

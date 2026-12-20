@@ -36,12 +36,11 @@
             clbDestinations = new CheckedListBox();
             btnSelectAll = new Button();
             btnFindRoute = new Button();
+            btnRouteDetails = new Button();
             btnClear = new Button();
-            chkCalibration = new CheckBox();
             lblFromSelected = new Label();
             lblToSelected = new Label();
             lblStatus = new Label();
-            lblHint = new Label();
             panelSide.SuspendLayout();
             SuspendLayout();
             // 
@@ -55,12 +54,11 @@
             mapCanvas.TabIndex = 0;
            
             panelSide.BackColor = Color.White;
-            panelSide.Controls.Add(lblHint);
             panelSide.Controls.Add(lblStatus);
             panelSide.Controls.Add(lblToSelected);
             panelSide.Controls.Add(lblFromSelected);
-            panelSide.Controls.Add(chkCalibration);
             panelSide.Controls.Add(btnClear);
+            panelSide.Controls.Add(btnRouteDetails);
             panelSide.Controls.Add(btnFindRoute);
             panelSide.Controls.Add(btnSelectAll);
             panelSide.Controls.Add(clbDestinations);
@@ -144,62 +142,60 @@
             btnFindRoute.UseVisualStyleBackColor = false;
             btnFindRoute.Click += btnFindRoute_Click;
             
+            btnRouteDetails.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            btnRouteDetails.BackColor = Color.FromArgb(170, 180, 200);
+            btnRouteDetails.Cursor = Cursors.Hand;
+            btnRouteDetails.Enabled = false;
+            btnRouteDetails.FlatAppearance.BorderSize = 0;
+            btnRouteDetails.FlatStyle = FlatStyle.Flat;
+            btnRouteDetails.ForeColor = Color.White;
+            btnRouteDetails.Location = new Point(16, 456);
+            btnRouteDetails.Name = "btnRouteDetails";
+            btnRouteDetails.Size = new Size(288, 42);
+            btnRouteDetails.TabIndex = 4;
+            btnRouteDetails.Text = "View route details";
+            btnRouteDetails.UseVisualStyleBackColor = false;
+            btnRouteDetails.Click += btnRouteDetails_Click;
+
             btnClear.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             btnClear.BackColor = Color.White;
             btnClear.Cursor = Cursors.Hand;
             btnClear.FlatAppearance.BorderColor = Color.FromArgb(200, 208, 222);
             btnClear.FlatStyle = FlatStyle.Flat;
             btnClear.ForeColor = Color.FromArgb(24, 40, 68);
-            btnClear.Location = new Point(16, 456);
+            btnClear.Location = new Point(16, 504);
             btnClear.Name = "btnClear";
             btnClear.Size = new Size(288, 38);
-            btnClear.TabIndex = 4;
+            btnClear.TabIndex = 5;
             btnClear.Text = "Clear selection";
             btnClear.UseVisualStyleBackColor = false;
             btnClear.Click += btnClear_Click;
-  
-            chkCalibration.AutoSize = true;
-            chkCalibration.ForeColor = Color.FromArgb(90, 100, 120);
-            chkCalibration.Location = new Point(16, 506);
-            chkCalibration.Name = "chkCalibration";
-            chkCalibration.TabIndex = 5;
-            chkCalibration.Text = "Calibration mode";
-            chkCalibration.UseVisualStyleBackColor = true;
-            chkCalibration.CheckedChanged += chkCalibration_CheckedChanged;
-        
+
             lblFromSelected.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             lblFromSelected.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
             lblFromSelected.ForeColor = Color.FromArgb(22, 163, 74);
-            lblFromSelected.Location = new Point(16, 542);
+            lblFromSelected.Location = new Point(16, 554);
             lblFromSelected.Name = "lblFromSelected";
             lblFromSelected.Size = new Size(288, 26);
             lblFromSelected.Text = "From: —";
-            
-         
+
+
             lblToSelected.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             lblToSelected.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
             lblToSelected.ForeColor = Color.FromArgb(220, 38, 38);
-            lblToSelected.Location = new Point(16, 568);
+            lblToSelected.Location = new Point(16, 580);
             lblToSelected.Name = "lblToSelected";
             lblToSelected.Size = new Size(288, 26);
             lblToSelected.Text = "Destinations: —";
-      
+
             lblStatus.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             lblStatus.BackColor = Color.FromArgb(237, 241, 247);
             lblStatus.ForeColor = Color.FromArgb(24, 40, 68);
-            lblStatus.Location = new Point(16, 604);
+            lblStatus.Location = new Point(16, 616);
             lblStatus.Name = "lblStatus";
             lblStatus.Padding = new Padding(10, 8, 10, 8);
             lblStatus.Size = new Size(288, 80);
             lblStatus.Text = "Ready.";
-
-            lblHint.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            lblHint.Font = new Font("Segoe UI", 9F);
-            lblHint.ForeColor = Color.FromArgb(120, 130, 150);
-            lblHint.Location = new Point(16, 694);
-            lblHint.Name = "lblHint";
-            lblHint.Size = new Size(288, 76);
-            lblHint.Text = "Tip: click a dot to pick the start, then click more dots to add or remove destinations. Right-click a dot to change the start.";
 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
@@ -229,11 +225,10 @@
         private CheckedListBox clbDestinations;
         private Button btnSelectAll;
         private Button btnFindRoute;
+        private Button btnRouteDetails;
         private Button btnClear;
-        private CheckBox chkCalibration;
         private Label lblFromSelected;
         private Label lblToSelected;
         private Label lblStatus;
-        private Label lblHint;
     }
 }
